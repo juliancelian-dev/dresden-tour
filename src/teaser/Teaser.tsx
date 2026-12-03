@@ -1,11 +1,14 @@
 import { motion, useReducedMotion } from 'motion/react'
-import { MapPin, BeerStein, Trophy } from '@phosphor-icons/react'
+import { MapPin, BeerStein, Trophy, ArrowRight } from '@phosphor-icons/react'
 import { Countdown } from './Countdown'
 import { Crew } from './Crew'
 import { FactDeck } from './FactDeck'
 import { CoinBlock } from './CoinBlock'
 import { RoosterBlock } from './RoosterBlock'
 import { asset } from '../data/trip'
+
+const ELBFRESSER_URL = 'https://juliancelian-dev.github.io/elbfresser/'
+const ELB_FIGUREN = ['julian', 'ben', 'joop', 'keanu']
 
 const RULES = [
   { icon: MapPin, title: 'Neun Stationen', body: 'Vom Zwinger bis zum Goldenen Reiter. Die App kennt den Weg.' },
@@ -67,6 +70,25 @@ export function Teaser() {
         >
           <Countdown />
         </motion.div>
+
+        <motion.a
+          href={ELBFRESSER_URL}
+          initial={reduce ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ type: 'spring', stiffness: 220, damping: 24, delay: 0.36 }}
+          className="clay-gold flex min-h-16 items-center gap-3 rounded-full py-2 pl-2 pr-5 no-underline"
+        >
+          <span className="flex shrink-0 -space-x-4" aria-hidden="true">
+            {ELB_FIGUREN.map((k) => (
+              <img key={k} src={asset(`img/elb-${k}.webp`)} alt="" width={36} height={36} className="h-9 w-9 rounded-full ring-2 ring-[var(--gold)]" />
+            ))}
+          </span>
+          <span className="min-w-0 flex-1 leading-tight">
+            <span className="block whitespace-nowrap font-display text-lg font-extrabold">Elbfresser spielen</span>
+            <span className="block text-sm opacity-80">Minispiel mit Bestenliste</span>
+          </span>
+          <ArrowRight size={22} weight="bold" className="shrink-0" aria-hidden="true" />
+        </motion.a>
       </section>
 
       <Crew />
