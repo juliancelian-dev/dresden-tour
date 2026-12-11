@@ -36,8 +36,8 @@ export type Station = {
   pose: 'august' | 'august-zeigt' | 'august-denkt' | 'august-jubel' | 'august-traurig'
   intro: string
   facts: string[]
-  /** Two or three tasks, played in order */
-  tasks: [Task, Task] | [Task, Task, Task]
+  /** Two or more tasks, played in order */
+  tasks: [Task, Task, ...Task[]]
   /** Replaces a task when all four vote to skip it */
   alt: Task
   /** Only the players tied for last answer this */
@@ -59,7 +59,10 @@ export const STATIONS: Station[] = [
     lng: 13.73788,
     pose: 'august-jubel',
     intro: 'Glühwein, Stollen, Gedränge. Erste Station, und ihr fangt direkt beim Glühwein an. Ich bin stolz auf euch.',
-    facts: [],
+    facts: [
+      'Am Altmarkt steht die Kreuzkirche. Dort singt der Dresdner Kreuzchor, einer der ältesten Knabenchöre der Welt.',
+      'Angefangen hat alles mit einer Erlaubnis von Kurfürst Friedrich II. Damals war es ein Fleischmarkt, einen Tag lang, für das Weihnachtsessen.',
+    ],
     tasks: [
       {
         id: 'st1',
@@ -80,6 +83,16 @@ export const STATIONS: Station[] = [
         correct: 0,
         hint: 'Der Name verrät mehr, als man denkt.',
         explain: 'Aus Backpflaumen. Essbar, aber danach sieht man aus wie er.',
+      },
+      {
+        id: 'st4',
+        type: 'quiz',
+        title: 'Namensgeber',
+        prompt: 'Woher hat der Striezelmarkt seinen Namen?',
+        options: ['Von einem Gebäck', 'Von einem Kurfürsten namens Striezel', 'Von der Straße, an der er früher lag', 'Vom sächsischen Wort für Gedränge'],
+        correct: 0,
+        hint: 'Ihr könnt ihn an fast jedem zweiten Stand kaufen.',
+        explain: 'Vom Striezel. So hieß früher der Christstollen. Der Markt ist also nach einem Kuchen benannt. Typisch Sachsen.',
       },
     ],
     alt: {
@@ -136,6 +149,16 @@ export const STATIONS: Station[] = [
         hint: 'In diesem Jahrtausend.',
         explain: 'Am 30. Oktober 2005. Verbaut wurden auch Originalsteine aus den Trümmern, das sind die dunklen.',
       },
+      {
+        id: 'fr4',
+        type: 'quiz',
+        title: 'Spitzname',
+        prompt: 'Die Kuppel der Frauenkirche hat einen Spitznamen. Welchen?',
+        options: ['Steinerne Glocke', 'Sächsische Zwiebel', 'Barocke Käseglocke', 'Dicke Berta'],
+        correct: 0,
+        hint: 'Schaut euch die Form an. Fehlt nur der Klöppel.',
+        explain: 'Steinerne Glocke. Die Kuppel ist komplett aus Sandstein und sieht aus wie eine Glocke. 1945 stürzte sie ein, seit 2005 steht sie wieder.',
+      },
     ],
     alt: {
       id: 'fr3',
@@ -184,6 +207,26 @@ export const STATIONS: Station[] = [
         prompt:
           'Der Maler Wilhelm Walther hat sich selbst in den Zug geschmuggelt, ganz hinten. Wer ihn zuerst findet und darauf zeigt, gewinnt.',
         explain: 'Walther steht am Ende des Zuges. Eitelkeit ist keine Erfindung von Instagram.',
+      },
+      {
+        id: 'f4',
+        type: 'quiz',
+        title: 'Überlebenskünstler',
+        prompt: 'Was passierte mit dem Fürstenzug bei den Luftangriffen im Februar 1945?',
+        options: ['Er blieb fast unbeschädigt', 'Er wurde komplett zerstört und neu gebrannt', 'Er war vorher abgenommen und versteckt worden', 'Er wurde schwarz verrußt und später übermalt'],
+        correct: 0,
+        hint: 'Porzellan hält mehr aus, als man denkt.',
+        explain: 'Er blieb fast heil, während die Stadt drumherum brannte. Das Porzellan hat die Hitze ausgehalten.',
+      },
+      {
+        id: 'f5',
+        type: 'quiz',
+        title: 'Hinter der Wand',
+        prompt: 'Der Fürstenzug hängt an der Außenwand eines Gebäudes. Welches ist es?',
+        options: ['Der Stallhof des Schlosses', 'Die Hofkirche', 'Das Zeughaus', 'Die Kunstakademie'],
+        correct: 0,
+        hint: 'Hier standen früher Pferde, keine Fürsten.',
+        explain: 'Der Stallhof, genauer sein Langer Gang. Hinter den Königen standen früher die königlichen Pferde.',
       },
     ],
     alt: {
@@ -238,6 +281,16 @@ export const STATIONS: Station[] = [
         hint: 'Mehr als 70.',
         explain: '78 Figuren, die meisten von Lorenzo Mattielli. Viele wurden 1945 zerstört und bis 2002 ersetzt.',
       },
+      {
+        id: 'h4',
+        type: 'quiz',
+        title: 'Der Coup',
+        prompt: 'Im Residenzschloss nebenan liegt die Schatzkammer Grünes Gewölbe. Was ist dort 2019 passiert?',
+        options: ['Einbrecher klauten Juwelen', 'Ein Wasserrohrbruch flutete alles', 'Ein Besucher zerbrach eine Vase', 'Ein Feuer zerstörte einen Saal'],
+        correct: 0,
+        hint: 'Die Täter kamen nachts durchs Fenster.',
+        explain: 'Im November 2019 brachen Diebe ein und zerschlugen mit einer Axt eine Vitrine. Einen großen Teil der Juwelen hat die Polizei Jahre später wiedergefunden, einiges fehlt bis heute.',
+      },
     ],
     alt: {
       id: 'h3',
@@ -288,6 +341,26 @@ export const STATIONS: Station[] = [
         prompt:
           'Am Wallpavillon schuften steinerne Kerle und tragen das Gebäude auf den Schultern. Stellt einen davon nach. Fragt einen Passanten, wer am meisten leidet.',
         explain: 'Die Figuren tragen den Pavillon seit rund 300 Jahren ohne Pause. Eure Rücken halten keine 30 Sekunden.',
+      },
+      {
+        id: 'z4',
+        type: 'quiz',
+        title: 'Der Baumeister',
+        prompt: 'Wer hat den Zwinger entworfen?',
+        options: ['Matthäus Daniel Pöppelmann', 'Gottfried Semper', 'Johann Christoph Knöffel', 'Georg Wenzeslaus von Knobelsdorff'],
+        correct: 0,
+        hint: 'Der Name klingt nach Kneipe, nicht nach Barock.',
+        explain: 'Matthäus Daniel Pöppelmann, Augusts Hofbaumeister.',
+      },
+      {
+        id: 'z5',
+        type: 'quiz',
+        title: 'Engel mit Langeweile',
+        prompt: 'In der Gemäldegalerie hier hängt ein Bild mit zwei gelangweilten Engeln, die heute auf Tassen und Postkarten kleben. Welches?',
+        options: ['Die Sixtinische Madonna von Raffael', 'Die Mona Lisa von Leonardo', 'Die Geburt der Venus von Botticelli', 'Das Mädchen mit dem Perlenohrring von Vermeer'],
+        correct: 0,
+        hint: 'Der Maler kommt aus Italien und heißt wie eine Ninja Turtle.',
+        explain: 'Die Sixtinische Madonna von Raffael. Die zwei Engel unten sind berühmter als der Rest vom Bild.',
       },
     ],
     alt: {
@@ -347,6 +420,16 @@ export const STATIONS: Station[] = [
         unit: 'Schritte',
         explain: 'Wer zählt, hat die Macht. Wer Treppen steigt, hat Durst.',
       },
+      {
+        id: 'jh5',
+        type: 'quiz',
+        title: 'Die Mutter aller Herbergen',
+        prompt: 'Wo entstand die erste Jugendherberge der Welt?',
+        options: ['Auf der Burg Altena im Sauerland', 'In Dresden', 'In Heidelberg', 'In Berlin'],
+        correct: 0,
+        hint: 'In einer Burg in Nordrhein-Westfalen.',
+        explain: 'Auf der Burg Altena. Ein Lehrer namens Richard Schirrmann hatte die Idee, nachdem er mit seiner Klasse in ein Unwetter geraten war.',
+      },
     ],
     alt: {
       id: 'jh4',
@@ -397,6 +480,16 @@ export const STATIONS: Station[] = [
         hint: 'Es war noch zu DDR-Zeiten, in den 1980ern.',
         explain: 'Am 13. Februar 1985, genau 40 Jahre nach der Bombennacht. Gespielt wurde der Freischütz.',
       },
+      {
+        id: 's4',
+        type: 'quiz',
+        title: 'Der Baumeister auf der Flucht',
+        prompt: 'Gottfried Semper musste 1849 aus Dresden fliehen. Warum?',
+        options: ['Er kämpfte beim Maiaufstand auf den Barrikaden', 'Er hatte Spielschulden beim König', 'Sein erster Bau war abgebrannt', 'Er hatte eine Affäre am Hof'],
+        correct: 0,
+        hint: 'Es ging um Politik, nicht um Liebe.',
+        explain: 'Er kämpfte beim Maiaufstand 1849 mit, zusammen mit Richard Wagner. Danach wurde er steckbrieflich gesucht. Seine zweite Oper entwarf er trotzdem.',
+      },
     ],
     alt: {
       id: 's3',
@@ -427,6 +520,7 @@ export const STATIONS: Station[] = [
     intro: 'Bester Blick der Stadt. Wer hier oben jammert, zahlt doppelt. Nicht wirklich. Aber fast.',
     facts: [
       'An der großen Freitreppe zum Schloßplatz stehen vier Figurengruppen von Johannes Schilling. Sie zeigen Morgen, Tag, Abend und Nacht.',
+      'Unter der Terrasse steckt die alte Festung Dresden. Ihre Gänge und Kasematten kann man heute besichtigen.',
     ],
     tasks: [
       {
@@ -447,6 +541,26 @@ export const STATIONS: Station[] = [
           'Irgendwo im Geländer der Terrasse soll ein Daumenabdruck von August stecken. Reine Legende, aber wer ihn zuerst findet und seinen Daumen reinlegt, gewinnt.',
         hint: 'Lauft am Geländer entlang Richtung Osten, zum Moritzdenkmal.',
         explain: 'Ob August wirklich ins Eisen gedrückt hat, weiß keiner. Er soll ja auch Hufeisen mit bloßen Händen zerbrochen haben.',
+      },
+      {
+        id: 'b4',
+        type: 'quiz',
+        title: 'Saftladen',
+        prompt: 'Die Glaskuppel der Kunstakademie auf der Terrasse hat einen Spitznamen. Welchen?',
+        options: ['Zitronenpresse', 'Eierbecher', 'Sektkühler', 'Saftschüssel'],
+        correct: 0,
+        hint: 'Für Limonade.',
+        explain: 'Zitronenpresse, wegen des gefalteten Glasdachs. Oben drauf steht eine Figur, die Fama.',
+      },
+      {
+        id: 'b5',
+        type: 'quiz',
+        title: 'Namensgeber',
+        prompt: 'Die Terrasse heißt nach Heinrich von Brühl. Wer war das?',
+        options: ['Ein Minister am sächsischen Hof', 'Ein Bierbrauer aus der Neustadt', 'Ein Bürgermeister von Dresden', 'Augusts Hofnarr'],
+        correct: 0,
+        hint: 'Er hatte viel Macht und noch mehr Geld.',
+        explain: 'Heinrich von Brühl war Minister unter Augusts Sohn. Er ließ sich hier ein Palais mit Gärten bauen.',
       },
     ],
     alt: {
@@ -477,6 +591,7 @@ export const STATIONS: Station[] = [
     intro: 'Meine Brücke. Heißt ja auch so.',
     facts: [
       'Von der Neustädter Seite, unterhalb der Brücke, malte Bernardo Bellotto, genannt Canaletto, im Jahr 1748 die Altstadt. Der Blick heißt bis heute Canaletto-Blick.',
+      'Kurz vor Kriegsende 1945 sprengten deutsche Truppen einen Pfeiler der Brücke. Bis 1949 wurde sie wieder aufgebaut.',
     ],
     tasks: [
       {
@@ -495,6 +610,25 @@ export const STATIONS: Station[] = [
         title: 'Canaletto für Arme',
         prompt: 'Geht ans Neustädter Ufer unterhalb der Brücke. Jeder macht sein bestes Foto von der Altstadt. Zeigt sie rum und stimmt ab, außer für euch selbst.',
         explain: 'Canaletto hatte Leinwand, Pinsel und keine Eile. Ihr hattet zwei Minuten und kalte Finger.',
+      },
+      {
+        id: 'a4',
+        type: 'estimate',
+        title: 'Neubau',
+        prompt: 'In welchem Jahr wurde die heutige Augustusbrücke eröffnet?',
+        answer: 1910,
+        hint: 'Anfang des 20. Jahrhunderts.',
+        explain: '1910. Davor stand hier eine ältere Steinbrücke mit deutlich mehr Bögen.',
+      },
+      {
+        id: 'a5',
+        type: 'quiz',
+        title: 'Falscher Name',
+        prompt: 'Wie hieß die Brücke zu DDR-Zeiten?',
+        options: ['Georgi-Dimitroff-Brücke', 'Karl-Marx-Brücke', 'Brücke der Freundschaft', 'Ernst-Thälmann-Brücke'],
+        correct: 0,
+        hint: 'Benannt nach einem bulgarischen Kommunisten.',
+        explain: 'Georgi-Dimitroff-Brücke, nach einem bulgarischen Kommunisten. Seit 1990 heißt sie wieder nach August.',
       },
     ],
     alt: {
@@ -546,6 +680,16 @@ export const STATIONS: Station[] = [
         correct: 0,
         hint: 'Die Legende übertreibt maßlos.',
         explain: 'Neun sind nachgewiesen. Die Legende spricht von 354. Das wäre selbst für einen Barockfürsten sportlich.',
+      },
+      {
+        id: 'g4',
+        type: 'quiz',
+        title: 'Kriegsversteck',
+        prompt: 'Der Goldene Reiter hat den Krieg überstanden. Wie?',
+        options: ['Er wurde abgebaut und ausgelagert', 'Er stand da und blieb wie durch ein Wunder heil', 'Er wurde eingeschmolzen und neu gegossen', 'Er wurde im Elbsand vergraben'],
+        correct: 0,
+        hint: 'Er war 1945 gar nicht hier.',
+        explain: 'Er wurde im Krieg abgebaut und außerhalb der Stadt eingelagert. Darum hat er die Bombennacht überstanden.',
       },
     ],
     alt: {
