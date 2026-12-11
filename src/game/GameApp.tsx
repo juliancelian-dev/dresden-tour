@@ -9,6 +9,7 @@ import { deriveGame, keys } from './logic'
 import { Avatar, Coin } from './ui/bits'
 import { BierTab } from './ui/BierTab'
 import { Intro } from './ui/Intro'
+import { Lobby } from './ui/Lobby'
 import { PickPlayer } from './ui/PickPlayer'
 import { StandTab } from './ui/StandTab'
 import { StationPage } from './ui/StationPage'
@@ -93,6 +94,22 @@ export function GameApp({ gameId }: { gameId: string }) {
           writeLocal(playerKey, id)
           setMe(id)
           send({ key: keys.join(id), kind: 'join', player: id })
+        }}
+      />
+    )
+  }
+
+  if (!game.started) {
+    // Avoid flashing the start line while the event log is still loading
+    if (status === 'loading' && events.length === 0) return <div className="min-h-[100dvh] bg-page" />
+    return (
+      <Lobby
+        me={me}
+        game={game}
+        send={sendWithToast}
+        onSwitch={() => {
+          writeLocal(playerKey, null)
+          setMe(null)
         }}
       />
     )

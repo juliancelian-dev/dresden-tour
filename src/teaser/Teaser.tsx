@@ -72,6 +72,20 @@ export function Teaser() {
         </motion.div>
 
         <motion.a
+          href="?spiel=1"
+          initial={reduce ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ type: 'spring', stiffness: 220, damping: 24, delay: 0.32 }}
+          className="clay-btn mb-3 flex min-h-16 items-center gap-3 rounded-full bg-accent py-2 pl-5 pr-5 text-on-accent no-underline"
+        >
+          <span className="min-w-0 flex-1 leading-tight">
+            <span className="block whitespace-nowrap font-display text-lg font-extrabold">Zur Startlinie</span>
+            <span className="block text-sm opacity-80">Alle vier melden sich an, dann geht es los</span>
+          </span>
+          <ArrowRight size={22} weight="bold" className="shrink-0" aria-hidden="true" />
+        </motion.a>
+
+        <motion.a
           href={ELBFRESSER_URL}
           initial={reduce ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}

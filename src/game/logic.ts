@@ -68,6 +68,10 @@ export type GameState = {
   spent: Points
   debts: Debt[]
   joined: PlayerId[]
+  /** Tapped "bereit" at the start line */
+  ready: PlayerId[]
+  /** All four ready, or started without someone */
+  started: boolean
   bought: Set<string>
   finished: boolean
 }
@@ -82,6 +86,7 @@ type Index = {
   spent: Points
   paid: Set<string>
   joined: Set<PlayerId>
+  ready: Set<PlayerId>
 }
 
 const isPlayer = (v: unknown): v is PlayerId => typeof v === 'string' && (PLAYER_IDS as string[]).includes(v)
@@ -97,6 +102,7 @@ function indexEvents(events: GameEvent[]): Index {
     spent: zero(),
     paid: new Set(),
     joined: new Set(),
+    ready: new Set(),
   }
   for (const e of events) {
     const p = e.player
@@ -104,6 +110,7 @@ function indexEvents(events: GameEvent[]): Index {
     switch (e.kind) {
       case 'join':
         if (isPlayer(p)) idx.joined.add(p)
+        if (isPlayer(p) && e.payload.ready === true) idx.ready.add(p)
         break
       case 'answer': {
         if (!isPlayer(p)) break
@@ -297,6 +304,9 @@ function evaluateStation(station: Station, index: number, idx: Index, debts: Deb
   return result
 }
 
+/** Task id used to start the game without everyone being ready */
+export const LOBBY = 'startlinie'
+
 export function deriveGame(events: GameEvent[]): GameState {
   const idx = indexEvents(events)
   const debts: Debt[] = []
@@ -313,6 +323,8 @@ export function deriveGame(events: GameEvent[]): GameState {
     spent: idx.spent,
     debts,
     joined: [...idx.joined],
+    ready: [...idx.ready],
+    started: idx.ready.size >= PLAYER_IDS.length || idx.forced.has(LOBBY),
     bought: idx.bought,
     finished: stations.every((s) => s.done),
   }
@@ -358,6 +370,7 @@ export function fiftyHidden(task: Task): number[] {
 /** Event keys. One row per key and game, the database enforces it. */
 export const keys = {
   join: (p: PlayerId) => `join:${p}`,
+  ready: (p: PlayerId) => `ready:${p}`,
   answer: (task: string, p: PlayerId) => `answer:${task}:${p}`,
   truth: (task: string) => `truth:${task}`,
   verdict: (task: string) => `verdict:${task}`,
