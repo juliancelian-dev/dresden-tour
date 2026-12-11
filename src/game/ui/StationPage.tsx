@@ -98,8 +98,9 @@ export function StationPage({ stationId, onBack, onNext }: { stationId: string; 
       )}
 
       <div className="mt-6 space-y-4">
-        <TaskCard state={st.slots[0]} number={1} />
-        <TaskCard state={st.slots[1]} number={2} />
+        {st.slots.map((slot, i) => (
+          <TaskCard key={slot.task.id} state={slot} number={i + 1} />
+        ))}
         {st.tiebreak && <TaskCard state={st.tiebreak} tiebreak />}
         {st.tasksDone && !st.done && st.tiebreak?.phase !== 'done' && (
           <p className="text-center text-sm text-ink-soft">Gleichstand ganz unten. Das Stechen entscheidet, wer zahlt.</p>

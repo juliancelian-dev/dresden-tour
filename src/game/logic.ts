@@ -49,7 +49,7 @@ export type Debt = {
 export type StationState = {
   station: Station
   index: number
-  slots: [TaskState, TaskState]
+  slots: TaskState[]
   started: boolean
   tasksDone: boolean
   points: Points
@@ -237,29 +237,26 @@ function evaluateTask(task: Task, participants: PlayerId[], idx: Index, base: Om
 
 function evaluateStation(station: Station, index: number, idx: Index, debts: Debt[]): StationState {
   const skippedAll = (t: Task) => (idx.skips.get(t.id)?.size ?? 0) >= PLAYER_IDS.length
-  const s0Skipped = skippedAll(station.tasks[0])
-  const s1Skipped = skippedAll(station.tasks[1])
-  const altFor0 = s0Skipped
-  const altFor1 = s1Skipped && !s0Skipped
+  // One replacement per station: the first fully skipped slot gets it, later skipped slots are dropped.
+  const skipped = station.tasks.map(skippedAll)
+  const altIndex = skipped.indexOf(true)
 
-  const slot = (i: 0 | 1, locked: boolean): TaskState => {
+  const slot = (i: number, locked: boolean): TaskState => {
     const main = station.tasks[i]
-    const skipped = i === 0 ? s0Skipped : s1Skipped
-    const useAlt = i === 0 ? altFor0 : altFor1
+    const useAlt = i === altIndex
     const task = useAlt ? station.alt : main
     const anyMainAnswer = Object.keys(idx.answers.get(main.id) ?? {}).length > 0 || idx.verdict.has(main.id)
     return evaluateTask(task, PLAYER_IDS, idx, {
       isAlt: useAlt,
-      dropped: skipped && !useAlt,
+      dropped: skipped[i] && !useAlt,
       locked,
       skipVotes: [...(idx.skips.get(main.id) ?? [])],
-      canSkip: !skipped && !anyMainAnswer,
+      canSkip: !skipped[i] && !anyMainAnswer,
     })
   }
 
-  const first = slot(0, false)
-  const second = slot(1, first.phase !== 'done')
-  const slots: [TaskState, TaskState] = [first, second]
+  const slots: TaskState[] = []
+  for (let i = 0; i < station.tasks.length; i++) slots.push(slot(i, i > 0 && slots[i - 1].phase !== 'done'))
   const tasksDone = slots.every((s) => s.phase === 'done')
   const points = zero()
   for (const s of slots) for (const p of PLAYER_IDS) points[p] += s.points[p]

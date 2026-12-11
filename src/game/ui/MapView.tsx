@@ -86,7 +86,6 @@ export function MapView({ stations, nextId, onOpen }: { stations: StationState[]
         <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" maxZoom={19} />
         <FitBounds points={route} />
         <Polyline positions={route} pathOptions={{ color: '#2e7d6b', weight: 4, dashArray: '2 8', lineCap: 'round' }} />
-        <Marker position={[START.lat, START.lng]} icon={pinIcon('H', 'is-done')} title="Jugendherberge" />
         <Marker position={[FINISH.rooster.lat, FINISH.rooster.lng]} icon={pinIcon('B', '')} title="Red Rooster" />
         {stations.map((s) => (
           <Marker

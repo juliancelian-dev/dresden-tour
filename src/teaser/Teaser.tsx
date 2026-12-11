@@ -11,7 +11,7 @@ const ELBFRESSER_URL = 'https://juliancelian-dev.github.io/elbfresser/'
 const ELB_FIGUREN = ['julian', 'ben', 'joop', 'keanu']
 
 const RULES = [
-  { icon: MapPin, title: 'Neun Stationen', body: 'Vom Zwinger bis zum Goldenen Reiter. Die App kennt den Weg.' },
+  { icon: MapPin, title: 'Zehn Stationen', body: 'Vom Striezelmarkt bis zum Goldenen Reiter. Die App kennt den Weg.' },
   { icon: Trophy, title: 'An jeder Station ein Duell', body: 'Schätzen, raten, suchen, fotografieren. Wer am besten ist, kassiert Coins.' },
   { icon: BeerStein, title: 'Der Letzte zahlt', body: 'Wer an einer Station hinten liegt, holt abends eine Runde. Die App vergisst nichts.' },
 ]
