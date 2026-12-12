@@ -654,7 +654,7 @@ export const STATIONS: Station[] = [
         prompt: 'Welchen Spitznamen hat die Brühlsche Terrasse?',
         options: ['Balkon Europas', 'Dach Sachsens', 'Loge der Könige', 'Elbpromenade des Kaisers'],
         correct: 0,
-        hint: 'Ganz Europa schaut von hier aus zu. Angeblich.',
+        hint: 'Der Name ist größer als der Ort.',
         explain: 'Balkon Europas. Bescheidenheit war in Dresden noch nie ein Ding.',
       },
       {
@@ -663,7 +663,7 @@ export const STATIONS: Station[] = [
         title: 'Augusts Daumen',
         prompt:
           'Irgendwo im Geländer der Terrasse soll ein Daumenabdruck von August stecken. Reine Legende, aber wer ihn zuerst findet und seinen Daumen reinlegt, gewinnt.',
-        hint: 'Lauft am Geländer entlang Richtung Osten, zum Moritzdenkmal.',
+        hint: 'Es steckt im Metall, nicht im Stein.',
         explain: 'Ob August wirklich ins Eisen gedrückt hat, weiß keiner. Er soll ja auch Hufeisen mit bloßen Händen zerbrochen haben.',
       },
       {
@@ -673,7 +673,7 @@ export const STATIONS: Station[] = [
         prompt: 'Die Glaskuppel der Kunstakademie auf der Terrasse hat einen Spitznamen. Welchen?',
         options: ['Zitronenpresse', 'Eierbecher', 'Sektkühler', 'Saftschüssel'],
         correct: 0,
-        hint: 'Für Limonade.',
+        hint: 'Hat etwas mit der Küche zu tun.',
         explain: 'Zitronenpresse, wegen des gefalteten Glasdachs. Oben drauf steht eine Figur, die Fama.',
       },
       {
@@ -683,7 +683,7 @@ export const STATIONS: Station[] = [
         prompt: 'Die Terrasse heißt nach Heinrich von Brühl. Wer war das?',
         options: ['Ein Minister am sächsischen Hof', 'Ein Bierbrauer aus der Neustadt', 'Ein Bürgermeister von Dresden', 'Augusts Hofnarr'],
         correct: 0,
-        hint: 'Er hatte viel Macht und noch mehr Geld.',
+        hint: 'Er war nicht der Chef, sah das aber anders.',
         explain: 'Heinrich von Brühl war Minister unter Augusts Sohn. Er ließ sich hier ein Palais mit Gärten bauen.',
       },
     ],
@@ -725,7 +725,7 @@ export const STATIONS: Station[] = [
         prompt: 'Wohin schaut der Goldene Reiter?',
         options: ['Nach Nordosten, Richtung Polen', 'Nach Süden, Richtung Prag', 'Zur Frauenkirche', 'Zum nächsten Biergarten'],
         correct: 0,
-        hint: 'Er hatte da noch ein zweites Königreich.',
+        hint: 'Nicht Richtung Altstadt.',
         explain: 'Richtung Polen. 1697 hatte sich August dort die Krone gesichert.',
       },
       {
@@ -735,7 +735,7 @@ export const STATIONS: Station[] = [
         prompt: 'Wie viele Kinder hatte August nachweislich?',
         options: ['9', '354', '1', '27'],
         correct: 0,
-        hint: 'Die Legende übertreibt maßlos.',
+        hint: 'Historiker zählen strenger als Legenden.',
         explain: 'Neun sind nachgewiesen. Die Legende spricht von 354. Das wäre selbst für einen Barockfürsten sportlich.',
       },
       {
@@ -745,7 +745,7 @@ export const STATIONS: Station[] = [
         prompt: 'Der Goldene Reiter hat den Krieg überstanden. Wie?',
         options: ['Er wurde abgebaut und ausgelagert', 'Er stand da und blieb wie durch ein Wunder heil', 'Er wurde eingeschmolzen und neu gegossen', 'Er wurde im Elbsand vergraben'],
         correct: 0,
-        hint: 'Er war 1945 gar nicht hier.',
+        hint: 'Wer früh plant, hat im Krieg Vorteile.',
         explain: 'Er wurde im Krieg abgebaut und außerhalb der Stadt eingelagert. Darum hat er die Bombennacht überstanden.',
       },
     ],

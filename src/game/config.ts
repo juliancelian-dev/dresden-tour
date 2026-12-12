@@ -10,7 +10,7 @@ export const MAIN_GAME = 'dresden-2026'
 export const GAME_OPENS = new Date('2026-12-12T00:00:00+01:00')
 
 export const START_COINS = 5
-export const PRICES = { hint: 3, fifty: 2 } as const
+export const PRICES = { hint: 4, fifty: 2 } as const
 
 /**
  * Photo and find tasks: 'group' means the four of you decide in the app.
