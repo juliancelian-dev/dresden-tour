@@ -6,6 +6,7 @@ import { isTestGame } from './config'
 import { useGameEvents } from './events'
 import { GameContext, type GameCtx } from './GameContext'
 import { deriveGame, keys } from './logic'
+import { ChatFab } from '../chat/ChatFab'
 import { Avatar, Coin } from './ui/bits'
 import { BierTab } from './ui/BierTab'
 import { Intro } from './ui/Intro'
@@ -201,7 +202,7 @@ export function GameApp({ gameId }: { gameId: string }) {
           )}
         </AnimatePresence>
 
-        <main className="px-5 pb-[calc(104px+env(safe-area-inset-bottom,0px))] pt-2">
+        <main className="px-5 pb-[calc(168px+env(safe-area-inset-bottom,0px))] pt-2">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={station ?? route.tab}
@@ -247,6 +248,8 @@ export function GameApp({ gameId }: { gameId: string }) {
             )
           })}
         </nav>
+
+        <ChatFab />
 
         <AnimatePresence>
           {toastMsg && (

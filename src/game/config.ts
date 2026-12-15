@@ -6,8 +6,8 @@ export const SUPABASE_KEY = 'sb_publishable_IFyIeCHzVHW-GKW3H9BpiQ_3iZuiIxB'
 /** The real game. Anything starting with "test" can be wiped from the app. */
 export const MAIN_GAME = 'dresden-2026'
 
-/** Without ?spiel=... the teaser shows until this moment. */
-export const GAME_OPENS = new Date('2026-12-12T00:00:00+01:00')
+/** The second round, opened from the start page. */
+export const REMATCH_GAME = 'revanche'
 
 export const START_COINS = 5
 export const PRICES = { hint: 4, fifty: 2 } as const

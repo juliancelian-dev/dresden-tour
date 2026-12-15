@@ -1,11 +1,11 @@
 import { motion, useReducedMotion } from 'motion/react'
 import { MapPin, BeerStein, Trophy, ArrowRight } from '@phosphor-icons/react'
-import { Countdown } from './Countdown'
 import { Crew } from './Crew'
 import { FactDeck } from './FactDeck'
 import { CoinBlock } from './CoinBlock'
 import { RoosterBlock } from './RoosterBlock'
 import { asset } from '../data/trip'
+import { REMATCH_GAME } from '../game/config'
 
 const ELBFRESSER_URL = 'https://juliancelian-dev.github.io/elbfresser/'
 const ELB_FIGUREN = ['julian', 'ben', 'joop', 'keanu']
@@ -44,7 +44,7 @@ export function Teaser() {
             transition={{ type: 'spring', stiffness: 220, damping: 24, delay: 0.12 }}
             className="relative mb-6 rounded-3xl rounded-bl-md bg-surface px-4 py-3 text-[15px] leading-snug shadow-[var(--shadow)]"
           >
-            Ich bin August. Am 12.12. jage ich euch durch meine Stadt.
+            Ich bin August. Am 12.12. habe ich euch durch meine Stadt gejagt. Wollt ihr eine Revanche?
           </motion.div>
         </div>
 
@@ -68,19 +68,28 @@ export function Teaser() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ type: 'spring', stiffness: 220, damping: 24, delay: 0.28 }}
         >
-          <Countdown />
+          <a
+            href="?spiel=1"
+            className="clay-soft flex min-h-16 items-center gap-3 rounded-full bg-surface py-2 pl-5 pr-5 no-underline"
+          >
+            <span className="min-w-0 flex-1 leading-tight">
+              <span className="block whitespace-nowrap font-display text-lg font-extrabold">Spielstand vom 12.12.</span>
+              <span className="block text-sm text-ink-soft">Rangliste, Stationen und Aufgaben ansehen</span>
+            </span>
+            <Trophy size={22} weight="bold" className="shrink-0" aria-hidden="true" />
+          </a>
         </motion.div>
 
         <motion.a
-          href="?spiel=1"
+          href={`?spiel=${REMATCH_GAME}`}
           initial={reduce ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ type: 'spring', stiffness: 220, damping: 24, delay: 0.32 }}
           className="clay-btn mb-3 flex min-h-16 items-center gap-3 rounded-full bg-accent py-2 pl-5 pr-5 text-on-accent no-underline"
         >
           <span className="min-w-0 flex-1 leading-tight">
-            <span className="block whitespace-nowrap font-display text-lg font-extrabold">Zur Startlinie</span>
-            <span className="block text-sm opacity-80">Alle vier melden sich an, dann geht es los</span>
+            <span className="block whitespace-nowrap font-display text-lg font-extrabold">Neue Runde spielen</span>
+            <span className="block text-sm opacity-80">Alle melden sich an, dann geht es los</span>
           </span>
           <ArrowRight size={22} weight="bold" className="shrink-0" aria-hidden="true" />
         </motion.a>
@@ -141,7 +150,7 @@ export function Teaser() {
         </div>
         <h2 className="mt-6 font-display text-[28px] font-extrabold leading-tight tracking-tight">So guckt der Verlierer.</h2>
         <p className="mx-auto mt-2 max-w-[32ch] text-ink-soft">
-          Das Spiel startet am 12.12. in der Altstadt. Bis dahin: Link speichern und zum Homescreen hinzufügen.
+          Am 12.12. in der Altstadt hat es einen erwischt. Link speichern, zum Homescreen hinzufügen und die nächste Runde spielen.
         </p>
       </section>
     </main>
